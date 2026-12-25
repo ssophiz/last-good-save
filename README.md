@@ -26,6 +26,8 @@ The build embeds [sample.json](sample.json) and produces two versions.
 
 ## Reproduce the demo
 
+[Watch the 49-second walkthrough](https://youtu.be/i2cN_sNSWJA) or follow the steps below.
+
 Choose **Load example**, pin **Atlas**, then press **−20%** once with the pin still active. Select **Operator sheet** → **Print sheet** to review the handoff. The example reserves the last 30 seconds of a ten-minute window. Times below are elapsed minutes and seconds from the start.
 
 | Scenario | Write order | Finish | Estimated GPU-hours protected |
@@ -36,6 +38,18 @@ Choose **Load example**, pin **Atlas**, then press **−20%** once with the pin 
 | Require Atlas at 819 MiB/s | Vela, Atlas | 09:19 | 24 |
 
 All seven jobs are fictional. Together they represent 81 GPU-hours at time zero. Input order is a first-fit comparison that ignores pins and skips writes that would finish late. The cost of a pin compares the plan with the best unpinned schedule at the same speed.
+
+## Does the starting order matter?
+
+The listed order is a particularly poor starting point. To test how much that matters, run `node docs/audit-orders.cjs` after building. The [audit](docs/audit-orders.cjs) changes only the order of the same seven unpinned jobs. For each order it independently replays the serial writes, checks the cutoffs and counts the saved GPU-minutes.
+
+| Rule | Distinct input orders tested | Minimum GPU-hours | Median | Maximum | Orders reaching 66 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Take each job that fits | 5,040 | 15 | 39 | 66 | 20 |
+| Take each job that fits, earliest deadline first | 120 | 49 | 55 | 66 | 20 |
+| Plan the selection and order together | 5,040 | 66 | 66 | 66 | 5,040 |
+
+Sorting by deadline puts Vela and Oriole first. Five jobs share the remaining cutoff, so there are 120 ways to break the tie. Keeping their original order reaches 66. Putting Reed and Echo next leaves too little time for Prism. These results describe a single example and cannot predict savings on a real cluster.
 
 ## Plan your own rehearsal
 
