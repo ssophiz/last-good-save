@@ -1,0 +1,11 @@
+Local Codex project installation | 2026-12-25T08:51:40.6176482+09:00
+Upstream https://github.com/aws/agent-toolkit-for-aws
+Commit 554ab0a7d67c5f12181c09873c1cf19afa3b270a
+Copied plugins/aws-core/skills/aws-amplify to .agents/skills/aws-amplify per skills/README.md
+Manifest entries: 99
+SKILL.md SHA-256 38837C007B7DA897C8F87B6E5FDDC9A0AE2149AEACE2C375C3843BE6E60ED1CD
+
+
+Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the Gen 3 commands and config:
+  aws agent-toolkit add-skill --skill-name aws-amplify
+{"ok": true, "data": {"app": "last-good-save", "type": "frontend-only", "config": "amplify.jsonc (created)", "path": "/app"}, "next_steps": ["aws amplifygen3 deploy"]}

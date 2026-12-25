@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Last Good Save · GPU checkpoint planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#182624"/><path d="M7 9h12v3H7zm0 6h8v3H7zm0 6h5v3H7z" fill="white"/><path d="m16 21 3 3 7-10" fill="none" stroke="#bfef62" stroke-width="3"/></svg>Last Good Save</div>
+<div class="links"><button id="language">한국어</button><button id="learn" data-en="Method" data-ko="계산 방식"></button><button id="import" class="edge"><span class="icon" data-icon="upload"></span><span data-en="Import JSON" data-ko="불러오기"></span></button><button id="export" class="dark"><span class="icon" data-icon="download"></span><span data-en="Export plan" data-ko="계획 저장"></span></button></div>
+</div></header>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<main class="wrap">
+<div class="title"><div><h1 data-en="Checkpoint planner" data-ko="체크포인트 저장 계획"></h1><p data-en="One write lane. Choose what to save before maintenance." data-ko="정비 전에 하나의 저장 통로로 어떤 작업을 보존할지 계산합니다."></p></div>
+<div class="actions"><button id="undo"><span data-icon="undo" class="icon"></span><span data-en="Undo" data-ko="실행 취소"></span></button>
+<button id="sample"><span data-en="Load example" data-ko="예제 불러오기"></span></button>
+<button id="handoff" class="edge"><span class="icon" data-icon="print"></span><span data-en="Operator sheet" data-ko="작업 지시서"></span></button></div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<section class="board" aria-label="Plan">
+<div id="headline" aria-live="polite"></div><div class="plot" id="plot"></div>
+</section>
+<div class="layout">
+<aside>
+<form id="settings" class="panel">
+<div class="panel-head"><h2 data-en="Write limits" data-ko="저장 조건"></h2><i class="icon" data-icon="tune"></i></div>
+<div class="fields">
+<label><span data-en="Time to shutdown" data-ko="정비까지"></span><span class="box"><input id="seconds" type="number" min="60" max="3600" required><small data-en="sec" data-ko="초"></small></span></label>
+<label><span data-en="End buffer" data-ko="마지막 여유 시간"></span><span class="box"><input id="reserve" type="number" min="0" max="3599" required><small data-en="sec" data-ko="초"></small></span></label>
+<label><span data-en="Setup per job" data-ko="작업별 준비 시간"></span><span class="box"><input id="setup" type="number" min="0" max="300" required><small data-en="sec" data-ko="초"></small></span></label>
+<div class="speed"><label><span data-en="Write speed" data-ko="쓰기 속도"></span><span class="box"><input id="speed" type="number" min="1" max="32768" required><small>MiB/s</small></span></label>
+<input type="range" id="dial" min="128" max="2048" step="32" aria-label="Write speed, MiB per second">
+<div class="ends"><span id="slow">128</span><span id="fast">2048</span></div>
+<div class="stress"><button type="button" id="slower">−20%</button><button type="button" id="faster">+20%</button><button type="button" id="standard">1 GiB/s</button></div></div>
+<div class="usable" id="usable"></div>
+</div></form>
+<div id="sensitivity" class="insight"></div>
+</aside>
+<section class="panel jobs" aria-label="Training jobs">
+<div class="panel-head"><h2><span data-en="Training jobs" data-ko="학습 작업"></span> <span id="count"></span></h2><button class="edge" id="add"><span aria-hidden="true">＋</span><span data-en="Add job" data-ko="작업 추가"></span></button></div>
+<table><thead><tr>
+<th data-en="Job" data-ko="작업"></th><th data-en="GPUs" data-ko="GPU"></th><th data-en="Age" data-ko="경과"></th><th data-en="Size" data-ko="용량"></th><th data-en="Due by" data-ko="제한"></th><th data-en="GPU·h" data-ko="GPU·h"></th><th data-en="Decision" data-ko="저장 순서"></th><th data-en="Pin" data-ko="필수"></th>
+</tr></thead><tbody id="list"></tbody></table>
+<div id="hint"></div></section></div>
+<footer><span><i class="icon" data-icon="local"></i><span data-en="Local calculation · No cluster connection" data-ko="브라우저에서 계산 · 실제 장비에 연결하지 않습니다"></span></span><button id="model" data-en="Assumptions &amp; limits" data-ko="계산 가정과 한계"></button></footer>
+</main>
+<dialog id="modal"><div id="content"></div></dialog>
+<section id="printout"></section>
+<script src="./planner.js"></script><script src="./app.js"></script>
+</body></html>

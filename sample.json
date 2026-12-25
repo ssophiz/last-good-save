@@ -1,0 +1,64 @@
+{
+  "seconds": 600,
+  "reserve": 30,
+  "speed": 1024,
+  "setup": 10,
+  "jobs": [
+    {
+      "id": "Atlas",
+      "gpus": 4,
+      "age": 120,
+      "gib": 340,
+      "deadline": 0,
+      "pin": false
+    },
+    {
+      "id": "Vela",
+      "gpus": 8,
+      "age": 120,
+      "gib": 90,
+      "deadline": 130,
+      "pin": false
+    },
+    {
+      "id": "Oriole",
+      "gpus": 8,
+      "age": 135,
+      "gib": 144,
+      "deadline": 360,
+      "pin": false
+    },
+    {
+      "id": "Vector",
+      "gpus": 4,
+      "age": 120,
+      "gib": 100,
+      "deadline": 0,
+      "pin": false
+    },
+    {
+      "id": "Prism",
+      "gpus": 8,
+      "age": 180,
+      "gib": 192,
+      "deadline": 0,
+      "pin": false
+    },
+    {
+      "id": "Echo",
+      "gpus": 4,
+      "age": 60,
+      "gib": 70,
+      "deadline": 0,
+      "pin": false
+    },
+    {
+      "id": "Reed",
+      "gpus": 4,
+      "age": 45,
+      "gib": 60,
+      "deadline": 0,
+      "pin": false
+    }
+  ]
+}
